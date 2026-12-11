@@ -7,7 +7,7 @@
 
 <resources>
 
-    <string name="app_name">Material Files</string>
+    <string name="app_name">Material Files Teal</string>
 
     <string name="close">Close</string>
     <string name="copy">Copy</string>
@@ -698,6 +698,70 @@
     <string name="navigation_ftp_server" translatable="false">@string/ftp_server_title</string>
     <string name="navigation_settings" translatable="false">@string/settings_title</string>
     <string name="navigation_about" translatable="false">@string/about_title</string>
+    <string name="navigation_audit" translatable="false">@string/audit_title</string>
+    <string name="navigation_system_monitor" translatable="false">@string/system_monitor_title</string>
+    <string name="navigation_folder_size" translatable="false">@string/folder_size_title</string>
+
+    <string name="folder_size_title">Folder size</string>
+    <string name="folder_size_select_drive">Select a drive to check folder sizes</string>
+    <string name="folder_size_section_drives">Drives</string>
+    <string name="folder_size_section_grants">Granted folders</string>
+    <string name="folder_size_section_contents">Contents</string>
+    <string name="folder_size_drive_shared">Shared storage</string>
+    <string name="folder_size_drive_internal">Internal storage</string>
+    <string name="folder_size_drive_subtitle_format">%1$s used of %2$s (%3$s free)\n%4$s</string>
+    <string name="folder_size_grant_subtitle_format">Storage Access grant\n%1$s</string>
+    <string name="folder_size_grant_unnamed">Granted folder</string>
+    <string name="folder_size_no_drives">No drives or granted folders available</string>
+    <string name="folder_size_empty">This folder is empty</string>
+    <string name="folder_size_entry_file">File</string>
+    <string name="folder_size_entry_partial">Size may be incomplete</string>
+    <plurals name="folder_size_entry_children_format">
+        <item quantity="one">%1$,d item</item>
+        <item quantity="other">%1$,d items</item>
+    </plurals>
+    <string name="folder_size_action_drives">Drives</string>
+    <string name="folder_size_action_unmount">Unmount</string>
+    <string name="folder_size_unmount_confirm_title">Unmount drive?</string>
+    <string name="folder_size_unmount_confirm_message">Unmount “%1$s”? Make sure no apps are using files on this drive.</string>
+    <string name="folder_size_unmount_success_format">“%1$s” unmounted</string>
+    <string name="folder_size_unmount_error_format">Could not unmount “%1$s”: %2$s</string>
+    <string name="navigation_storage_unmount">Unmount</string>
+    <string name="navigation_storage_unmount_confirm_title">Unmount drive?</string>
+    <string name="navigation_storage_unmount_confirm_message">Unmount “%1$s”? Make sure no apps are using files on this drive.</string>
+    <string name="navigation_storage_unmount_success_format">“%1$s” unmounted</string>
+    <string name="navigation_storage_unmount_error_format">Could not unmount “%1$s”: %2$s</string>
+
+    <string name="system_monitor_title">System monitor</string>
+    <string name="system_monitor_section_storage">Storage</string>
+    <string name="system_monitor_section_memory">Memory</string>
+    <string name="system_monitor_section_cpu">CPU</string>
+    <string name="system_monitor_section_processes">Processes</string>
+    <string name="system_monitor_storage_internal">Internal storage</string>
+    <string name="system_monitor_storage_shared">Shared storage</string>
+    <string name="system_monitor_storage_unavailable">No storage volumes available</string>
+    <string name="system_monitor_storage_subtitle_format">%1$s used of %2$s (%3$s free)</string>
+    <string name="system_monitor_memory_title">RAM</string>
+    <string name="system_monitor_memory_subtitle_format">%1$s used of %2$s (%3$s available)</string>
+    <string name="system_monitor_cpu_title">CPU usage</string>
+    <string name="system_monitor_cpu_subtitle_format">%1$d cores</string>
+    <string name="system_monitor_processes_empty">No processes visible</string>
+    <string name="system_monitor_processes_empty_hint">Android limits process visibility for privacy</string>
+
+    <string name="audit_title">Audit log</string>
+    <string name="audit_title_with_count">Audit log (%1$d)</string>
+    <string name="audit_filter_hint">Filter by date, operation, or build</string>
+    <string name="audit_column_date">Date</string>
+    <string name="audit_column_operation">Operation</string>
+    <string name="audit_column_build">Build</string>
+    <string name="audit_empty">No audit entries yet</string>
+    <string name="audit_clear">Clear log</string>
+    <string name="audit_clear_title">Clear audit log</string>
+    <string name="audit_clear_message">Delete all audit entries? This cannot be undone.</string>
+    <string name="kernel_action">Kernel</string>
+    <string name="kernel_build_date_title">Build date</string>
+    <string name="kernel_build_date_message">Built on %1$s\nVersion %2$s</string>
+    <string name="created_by_bored_programmer">Created by Bored Programmer</string>
 
     <string name="archive_viewer_title">Archive viewer</string>
     <string name="image_viewer_title">Image viewer</string>

@@ -25,19 +25,22 @@ apply plugin: 'com.google.firebase.crashlytics'
 
 android {
     namespace 'me.zhanghai.android.files'
-    buildToolsVersion = '37.0.0'
+    buildToolsVersion = '36.0.0'
     compileSdk = 37
     compileSdkMinor = 2
-    ndkVersion '30.0.16248370'
+    ndkVersion '28.2.13676358'
     defaultConfig {
-        applicationId 'me.zhanghai.android.files'
+        // Unique id so this Teal build can install beside (or without clashing with)
+        // the official Material Files package signed by a different key.
+        applicationId 'me.boredprogrammer.materialfilesteal'
         minSdk 23
         // Not supporting the ACCESS_LOCAL_NETWORK runtime permission yet.
         //noinspection OldTargetApi
         targetSdk 36
-        versionCode 40
-        versionName '1.7.5'
+        versionCode 41
+        versionName '1.7.5-teal'
         resValue 'string', 'app_version', versionName + ' (' + versionCode + ')'
+        buildConfigField 'String', 'BUILD_DATE', '"' + new Date().format('yyyy-MM-dd HH:mm') + '"'
         buildConfigField 'String', 'FILE_PROVIDIER_AUTHORITY', 'APPLICATION_ID + ".file_provider"'
         resValue 'string', 'app_provider_authority', applicationId + '.app_provider'
         resValue 'string', 'file_provider_authority', applicationId + '.file_provider'

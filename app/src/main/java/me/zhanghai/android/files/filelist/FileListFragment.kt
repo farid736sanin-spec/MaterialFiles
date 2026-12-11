@@ -32,6 +32,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
@@ -53,9 +54,11 @@ import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlin.math.roundToInt
 import kotlinx.parcelize.Parcelize
+import me.zhanghai.android.files.BuildConfig
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.app.application
 import me.zhanghai.android.files.app.clipboardManager
+import me.zhanghai.android.files.audit.AuditStore
 import me.zhanghai.android.files.compat.checkSelfPermissionCompat
 import me.zhanghai.android.files.compat.setGroupDividerEnabledCompat
 import me.zhanghai.android.files.databinding.FileListFragmentAppBarIncludeBinding
@@ -508,6 +511,10 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
                 showNavigateToPathDialog()
                 true
             }
+            R.id.action_kernel -> {
+                showKernelBuildDate()
+                true
+            }
             R.id.action_refresh -> {
                 refresh()
                 true
@@ -720,6 +727,22 @@ class FileListFragment : Fragment(), BreadcrumbLayout.Listener, FileListAdapter.
 
     private fun refresh() {
         viewModel.reload()
+    }
+
+    private fun showKernelBuildDate() {
+        val buildLabel = AuditStore.currentBuildLabel()
+        AuditStore.log("Kernel", details = "Viewed build date ${BuildConfig.BUILD_DATE}")
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.kernel_build_date_title)
+            .setMessage(
+                getString(
+                    R.string.kernel_build_date_message,
+                    BuildConfig.BUILD_DATE,
+                    buildLabel
+                ) + "\n\n" + getString(R.string.created_by_bored_programmer)
+            )
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun setShowHiddenFiles(showHiddenFiles: Boolean) {

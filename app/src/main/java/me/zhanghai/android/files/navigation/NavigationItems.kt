@@ -17,11 +17,15 @@ import java8.nio.file.Path
 import java8.nio.file.Paths
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.about.AboutActivity
+import me.zhanghai.android.files.app.application
+import me.zhanghai.android.files.audit.AuditActivity
 import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
 import me.zhanghai.android.files.compat.pathCompat
+import me.zhanghai.android.files.compat.uuidCompat
 import me.zhanghai.android.files.file.JavaFile
 import me.zhanghai.android.files.file.asFileSize
+import me.zhanghai.android.files.foldersize.FolderSizeActivity
 import me.zhanghai.android.files.ftpserver.FtpServerActivity
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.settings.SettingsActivity
@@ -30,6 +34,10 @@ import me.zhanghai.android.files.storage.AddStorageDialogActivity
 import me.zhanghai.android.files.storage.FileSystemRoot
 import me.zhanghai.android.files.storage.Storage
 import me.zhanghai.android.files.storage.StorageVolumeListLiveData
+import me.zhanghai.android.files.storage.StorageVolumeUnmounter
+import me.zhanghai.android.files.storage.UnmountStorageVolumeDialogActivity
+import me.zhanghai.android.files.storage.UnmountStorageVolumeDialogFragment
+import me.zhanghai.android.files.sysmonitor.SystemMonitorActivity
 import me.zhanghai.android.files.util.createIntent
 import me.zhanghai.android.files.util.isMounted
 import me.zhanghai.android.files.util.putArgs
@@ -158,6 +166,29 @@ private class StorageVolumeItem(
         getStorageSubtitle(storageVolume.pathCompat, context)
 
     override fun getName(context: Context): String = getTitle(context)
+
+    override fun onLongClick(listener: Listener): Boolean {
+        if (!StorageVolumeUnmounter.canUnmount(storageVolume)) {
+            return false
+        }
+        val path = try {
+            storageVolume.pathCompat
+        } catch (_: Exception) {
+            return false
+        }
+        listener.launchIntent(
+            UnmountStorageVolumeDialogActivity::class.createIntent()
+                .putArgs(
+                    UnmountStorageVolumeDialogFragment.Args(
+                        name = storageVolume.getDescriptionCompat(application),
+                        uuid = storageVolume.uuidCompat,
+                        path = path
+                    )
+                )
+        )
+        listener.closeNavigationDrawer()
+        return true
+    }
 }
 
 private fun getStorageSubtitle(linuxPath: String, context: Context): String? {
@@ -354,11 +385,23 @@ private class BookmarkDirectoryItem(
 }
 
 private val menuItems: List<NavigationItem>
-    @Size(3)
+    @Size(6)
     get() = listOf(
         IntentMenuItem(
             R.drawable.shared_directory_icon_white_24dp, R.string.navigation_ftp_server,
             FtpServerActivity::class.createIntent()
+        ),
+        IntentMenuItem(
+            R.drawable.sd_card_icon_white_24dp, R.string.navigation_folder_size,
+            FolderSizeActivity::class.createIntent()
+        ),
+        IntentMenuItem(
+            R.drawable.computer_icon_white_24dp, R.string.navigation_system_monitor,
+            SystemMonitorActivity::class.createIntent()
+        ),
+        IntentMenuItem(
+            R.drawable.information_icon_white_24dp, R.string.navigation_audit,
+            AuditActivity::class.createIntent()
         ),
         IntentMenuItem(
             R.drawable.settings_icon_white_24dp, R.string.navigation_settings,

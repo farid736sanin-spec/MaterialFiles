@@ -203,6 +203,11 @@
             android:theme="@style/Theme.MaterialFiles.Translucent" />
 
         <activity
+            android:name="me.zhanghai.android.files.storage.UnmountStorageVolumeDialogActivity"
+            android:label="@string/navigation_storage_unmount"
+            android:theme="@style/Theme.MaterialFiles.Translucent" />
+
+        <activity
             android:name="me.zhanghai.android.files.storage.EditFtpServerActivity"
             android:label="@string/storage_edit_ftp_server_title_edit"
             android:theme="@style/Theme.MaterialFiles" />
@@ -281,6 +286,25 @@
         <activity
             android:name="me.zhanghai.android.files.about.AboutActivity"
             android:label="@string/about_title"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MaterialFiles" />
+
+        <activity
+            android:name="me.zhanghai.android.files.audit.AuditActivity"
+            android:exported="true"
+            android:label="@string/audit_title"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MaterialFiles" />
+
+        <activity
+            android:name="me.zhanghai.android.files.sysmonitor.SystemMonitorActivity"
+            android:label="@string/system_monitor_title"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.MaterialFiles" />
+
+        <activity
+            android:name="me.zhanghai.android.files.foldersize.FolderSizeActivity"
+            android:label="@string/folder_size_title"
             android:launchMode="singleTop"
             android:theme="@style/Theme.MaterialFiles" />
 

@@ -10,6 +10,7 @@ import android.os.Build
 import android.webkit.WebView
 import jcifs.context.SingletonContext
 import me.zhanghai.android.files.BuildConfig
+import me.zhanghai.android.files.audit.AuditStore
 import me.zhanghai.android.files.coil.initializeCoil
 import me.zhanghai.android.files.filejob.fileJobNotificationTemplate
 import me.zhanghai.android.files.ftpserver.ftpServerServiceNotificationTemplate
@@ -39,7 +40,8 @@ val appInitializers = listOf(
     ::initializeLiveDataObjects,
     ::initializeCustomTheme,
     ::initializeNightMode,
-    ::createNotificationChannels
+    ::createNotificationChannels,
+    ::recordAppLaunchAudit
 )
 
 private fun initializeFirebase() {
@@ -100,4 +102,11 @@ private fun createNotificationChannels() {
             ).map { it.create(application) }
         )
     }
+}
+
+private fun recordAppLaunchAudit() {
+    AuditStore.log(
+        operation = "Launch",
+        details = "App started · build date ${BuildConfig.BUILD_DATE}"
+    )
 }

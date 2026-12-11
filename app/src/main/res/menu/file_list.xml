@@ -12,6 +12,12 @@
     tools:ignore="AlwaysShowAction">
 
     <item
+        android:id="@+id/action_kernel"
+        android:orderInCategory="50"
+        android:title="@string/kernel_action"
+        app:showAsAction="always" />
+
+    <item
         android:id="@+id/action_search"
         android:icon="@drawable/search_icon_control_normal_24dp"
         android:orderInCategory="100"

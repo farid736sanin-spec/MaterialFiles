@@ -1,0 +1,11 @@
+Install MaterialFiles.apk (or MaterialFiles-Teal.apk) — same file.
+
+Do NOT install MaterialFiles.aab (Play App Bundle; phones cannot sideload it).
+
+Requirements:
+- Android 6.0+ (API 23)
+- Transfer via USB / adb / Files app — avoid WhatsApp (often corrupts APKs)
+
+adb install -r MaterialFiles.apk
+
+Package id: me.boredprogrammer.materialfilesteal

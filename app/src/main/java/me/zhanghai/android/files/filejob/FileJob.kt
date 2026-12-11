@@ -5,6 +5,7 @@
 
 package me.zhanghai.android.files.filejob
 
+import me.zhanghai.android.files.audit.AuditLogger
 import me.zhanghai.android.files.util.showToast
 import java.io.IOException
 import java.io.InterruptedIOException
@@ -20,6 +21,7 @@ abstract class FileJob {
         this.service = service
         try {
             run()
+            AuditLogger.logJob(this)
             // TODO: Toast
         } catch (e: InterruptedIOException) {
             // TODO
